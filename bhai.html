@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title> Laxmi Tiffin Centre</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background-color: #fafafa;
+}
+
+header {
+    background: linear-gradient(45deg, #ff9a9e, #fad0c4);
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+nav {
+    background: #ff7b54;
+    padding: 10px;
+    text-align: center;
+}
+
+nav a {
+    color: white;
+    margin: 0 15px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.hero {
+    height: 350px;
+    background: url('https://cdn.pixabay.com/photo/2017/06/16/11/38/breakfast-2408818_1280.jpg') center/cover no-repeat;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 35px;
+    font-weight: bold;
+    text-shadow: 2px 2px 5px black;
+}
+
+.container {
+    padding: 40px 10%;
+}
+
+h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #ff6600;
+}
+
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+.menu-card {
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    text-align: center;
+    padding-bottom: 10px;
+    transition: 0.3s;
+}
+
+.menu-card:hover {
+    transform: scale(1.05);
+}
+
+.menu-card img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 10px 10px 0 0;
+}
+
+.price {
+    color: green;
+    font-weight: bold;
+}
+
+button {
+    background: #ff6600;
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-top: 5px;
+}
+
+button:hover {
+    background: #e65c00;
+}
+
+.order-box {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    max-width: 500px;
+    margin: auto;
+}
+
+input {
+    width: 100%;
+    padding: 8px;
+    margin: 10px 0;
+}
+
+footer {
+    background: #ff7b54;
+    color: white;
+    text-align: center;
+    padding: 15px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1> Laxmi Tiffin Centre</h1>
+    <p>Fresh & Tasty Food Everyday</p>
+</header>
+
+<nav>
+    <a href="#menu">Menu</a>
+    <a href="#order">Cart</a>
+</nav>
+
+<div class="hero">
+    Delicious Breakfast Awaits 😋
+</div>
+
+<section class="container" id="menu">
+    <h2>Menu</h2>
+    <div class="menu-grid">
+
+        <div class="menu-card">
+            <img src="https://cdn.pixabay.com/photo/2017/06/16/11/38/breakfast-2408818_1280.jpg">
+            <h3>Idli</h3>
+            <p class="price">₹30</p>
+            <button onclick="addToCart('Idli',30)">Add to Cart</button>
+        </div>
+
+        <div class="menu-card">
+            <img src="https://cdn.pixabay.com/photo/2016/10/25/13/42/indian-1768906_1280.jpg">
+            <h3>Dosa</h3>
+            <p class="price">₹50</p>
+            <button onclick="addToCart('Dosa',50)">Add to Cart</button>
+        </div>
+
+        <div class="menu-card">
+            <img src="https://cdn.pixabay.com/photo/2014/05/17/19/02/upma-346484_1280.jpg">
+            <h3>Upma</h3>
+            <p class="price">₹40</p>
+            <button onclick="addToCart('Upma',40)">Add to Cart</button>
+        </div>
+
+        <div class="menu-card">
+            <img src="https://cdn.pixabay.com/photo/2017/01/26/02/06/tea-2009659_1280.jpg">
+            <h3>Tea</h3>
+            <p class="price">₹15</p>
+            <button onclick="addToCart('Tea',15)">Add to Cart</button>
+        </div>
+
+    </div>
+</section>
+
+<section class="container" id="order">
+    <h2>Your Cart</h2>
+
+    <div class="order-box">
+        <input type="text" id="name" placeholder="Your Name">
+
+        <input type="number" id="qty" placeholder="Quantity (default 1)">
+
+        <div id="cart"></div>
+
+        <br>
+        <button onclick="placeOrder()">Place Order</button>
+    </div>
+</section>
+
+<footer>
+    <p>© 2026 PSVM Breakfast Centre</p>
+</footer>
+
+<script>
+let cart = [];
+
+function addToCart(name, price) {
+    let qty = parseInt(document.getElementById('qty').value) || 1;
+
+    let item = {
+        name: name,
+        price: price,
+        qty: qty
+    };
+
+    cart.push(item);
+    displayCart();
+}
+
+function displayCart() {
+    let cartDiv = document.getElementById('cart');
+    let total = 0;
+    let html = "";
+
+    cart.forEach((item, index) => {
+        let itemTotal = item.price * item.qty;
+        total += itemTotal;
+
+        html += `
+            ${item.name} x ${item.qty} = ₹${itemTotal}
+            <button onclick="removeItem(${index})">❌</button><br>
+        `;
+    });
+
+    html += `<hr><b>Total: ₹${total}</b>`;
+
+    cartDiv.innerHTML = html;
+}
+
+function removeItem(index) {
+    cart.splice(index, 1);
+    displayCart();
+}
+
+function placeOrder() {
+    let name = document.getElementById('name').value;
+
+    if (cart.length === 0) {
+        alert("Cart is empty!");
+        return;
+    }
+
+    if (name === "") {
+        alert("Please enter your name");
+        return;
+    }
+
+    alert("✅ Order placed successfully, " + name + "!");
+    cart = [];
+    displayCart();
+}
+</script>
+
+</body>
+</html>
